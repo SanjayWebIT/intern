@@ -1,0 +1,12 @@
+Admin Demo: demo_admin@skillgrow.com
+Instructor Demo: demo_instructor@skillgrow.com
+Student Demo: demo_student@skillgrow.com
+Password: password123
+
+
+Created demo_admin@skillgrow.com (Role: admin, Pass: password123)
+Created demo_instructor@skillgrow.com (Role: instructor, Pass: password123)
+Created demo_student@skillgrow.com (Role: student, Pass: password123)
+
+All demo accounts are now ready!
+Go to Login

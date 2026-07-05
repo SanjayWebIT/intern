@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillGrow ΓÇö Learn in-demand skills, complete internships, and earn verifiable certificates.">
+    <title>SkillGrow | Learn Anything, Anytime</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="http://localhost/intern/assets/css/style.css">
+</head>
+<body>
+
+<!-- Page Progress Bar -->
+<div id="page-progress"></div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass sticky-top py-2">
+    <div class="container-fluid px-4">
+        <!-- Mobile sidebar toggle -->
+        <button class="mobile-menu-btn me-3 d-lg-none border-0" id="mobileMenuBtn" onclick="toggleSidebar()" style="display:none!important;" aria-label="Open menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <a class="navbar-brand d-flex align-items-center" href="http://localhost/intern/index.php">
+            <div class="rounded-3 d-flex align-items-center justify-content-center me-2 text-white shadow-sm"
+                 style="width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#4f46e5);">
+                <i class="bi bi-graph-up-arrow" style="font-size:1rem;"></i>
+            </div>
+            <span class="fw-bold text-dark" style="font-size:1.35rem;letter-spacing:-0.03em;">Skill<span class="text-primary">Grow</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-1">
+                <li class="nav-item">
+                    <a class="nav-link fw-medium" href="http://localhost/intern/courses.php"><i class="bi bi-compass me-1 d-none d-lg-inline"></i>Explore</a>
+                </li>
+                                    <li class="nav-item ms-2">
+                        <a class="nav-link fw-medium" href="http://localhost/intern/auth/login.php">Log in</a>
+                    </li>
+                    <li class="nav-item ms-1">
+                        <a class="btn btn-primary-custom btn-sm px-4" href="http://localhost/intern/auth/register.php">Sign up free</a>
+                    </li>
+                
+                <li class="nav-item ms-2">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark Mode">
+                        <i class="bi bi-moon-fill" id="themeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="min-vh-100">
+
+<!-- ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ HERO ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ -->
+<section class="courses-hero position-relative overflow-hidden py-5 text-white text-center">
+    <div class="hero-bg-blur"></div>
+    <div class="container position-relative z-1 py-3">
+        <span class="badge bg-white bg-opacity-20 text-white fw-semibold px-3 py-2 mb-3 rounded-pill fs-sm">
+            106 Courses Available
+        </span>
+        <h1 class="display-5 fw-bold mb-3">Explore Every Course</h1>
+        <p class="lead opacity-75 mb-4">Browse 7 categories ΓÇö from Beginner to Advanced.</p>
+
+        <!-- Search bar -->
+        <form method="GET" class="d-flex justify-content-center gap-2" role="search">
+                        <div class="input-group hero-search shadow-lg">
+                <span class="input-group-text bg-white border-0">
+                    <i class="bi bi-search text-primary"></i>
+                </span>
+                <input type="text" name="search" class="form-control border-0 py-2"
+                       placeholder="Search courses, skills, topicsΓÇª"
+                       value="" maxlength="100">
+                <button type="submit" class="btn btn-primary px-4">Search</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ CATEGORY PILLS ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ -->
+<div class="cat-pill-nav sticky-top bg-body shadow-sm py-3">
+    <div class="container">
+        <div class="d-flex flex-nowrap overflow-auto gap-2 pb-1">
+            <a href="courses.php"
+               class="cat-pill active">
+                ≡ƒîƒ All <span class="cat-count">106</span>
+            </a>
+                        <a href="courses.php?cat=6"
+               class="cat-pill ">
+                &#128188; Business Management                <span class="cat-count">1</span>
+            </a>
+                        <a href="courses.php?cat=4"
+               class="cat-pill ">
+                &#128202; Data Science                <span class="cat-count">0</span>
+            </a>
+                        <a href="courses.php?cat=3"
+               class="cat-pill ">
+                &#128200; Digital Marketing                <span class="cat-count">0</span>
+            </a>
+                        <a href="courses.php?cat=2"
+               class="cat-pill ">
+                &#127912; Graphic Design                <span class="cat-count">0</span>
+            </a>
+                        <a href="courses.php?cat=5"
+               class="cat-pill ">
+                &#128241; Mobile Apps                <span class="cat-count">0</span>
+            </a>
+                        <a href="courses.php?cat=7"
+               class="cat-pill ">
+                &#129309; Soft Skills                <span class="cat-count">0</span>
+            </a>
+                        <a href="courses.php?cat=1"
+               class="cat-pill ">
+                ≡ƒîÉ Software Development, Data Analytics, and Tech Support                <span class="cat-count">105</span>
+            </a>
+                    </div>
+    </div>
+</div>
+
+<!-- ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ MAIN CONTENT ΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉΓòÉ -->
+<div class="container py-5">
+    <!-- Filter Bar -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="fw-bold mb-0 h4">All Courses</h2>
+            <small class="text-muted">
+                Page 1 of 9 
+                (106 courses)
+            </small>
+        </div>
+
+        <form method="GET" class="d-flex flex-wrap gap-2 align-items-center" id="filterForm">
+                        
+            <select name="diff" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                <option value="">All Levels</option>
+                <option value="Beginner" >≡ƒƒó Beginner</option>
+                <option value="Intermediate" >≡ƒƒí Intermediate</option>
+                <option value="Advanced" >≡ƒö┤ Advanced</option>
+            </select>
+
+            <select name="sort" class="form-select form-select-sm w-auto" onchange="this.form.submit()">
+                <option value="newest" selected>ΓÅ▒ Newest</option>
+                <option value="price_asc" >≡ƒÆ░ Price: LowΓÇôHigh</option>
+                <option value="price_desc" >≡ƒÆ░ Price: HighΓÇôLow</option>
+                <option value="duration" >≡ƒôà Duration</option>
+            </select>
+
+                    </form>
+    </div>
+
+    <!-- NO RESULTS -->
+            <!-- COURSES GRID -->
+        <div class="row g-4 mb-5">
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        &#128188;                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-success text-white">
+                                Beginner                            </span>
+                            <span class="badge bg-orange-custom me-1">≡ƒÆ╝ Internship</span>                        </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Verification Course">
+                            Verification Course                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Test description for verification.                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Demo Instructor                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>4 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5"><span class="text-success fw-bold">Free</span></span>
+                        <a href="enroll.php?id=106" 
+                           class="btn btn-sm btn-primary-custom">
+                            Join Free                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-success text-white">
+                                Beginner                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="C Programming  Complete Beginner to Advanced">
+                            C Programming  Complete Beginner to Advanced                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Master the foundation of all modern programming with C. Learn memory management, pointers, file I/O,                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>6 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣499</span>
+                        <a href="checkout.php?id=1" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-warning text-white">
+                                Intermediate                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="C++ Object-Oriented Programming Masterclass">
+                            C++ Object-Oriented Programming Masterclass                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Learn OOP in C++ ??? from classes to templates to STL. Build real-world applications using modern C+                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>8 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣699</span>
+                        <a href="checkout.php?id=2" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-success text-white">
+                                Beginner                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Java Programming ??? Zero to Hero">
+                            Java Programming ??? Zero to Hero                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Learn Java from the ground up. Build desktop apps, understand the JVM, and prepare for enterprise de                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>10 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣599</span>
+                        <a href="checkout.php?id=3" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-danger text-white">
+                                Advanced                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Advanced Java ??? Spring Boot &amp; Microservices">
+                            Advanced Java ??? Spring Boot &amp; Microservices                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Deep-dive into enterprise-grade Java with Spring Boot, REST APIs, JPA/Hibernate, and microservices a                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>12 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣999</span>
+                        <a href="checkout.php?id=4" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-success text-white">
+                                Beginner                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Python Programming ??? Beginner to Expert">
+                            Python Programming ??? Beginner to Expert                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            The most in-demand language of 2025. Master Python syntax, data structures, OOP, and build projects                         </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>8 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣599</span>
+                        <a href="checkout.php?id=5" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-success text-white">
+                                Beginner                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="JavaScript ??? Complete Modern Guide (ES2025)">
+                            JavaScript ??? Complete Modern Guide (ES2025)                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            The language of the web. Learn core JS, DOM manipulation, async/await, Fetch API, and modern ES2025                         </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>10 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣599</span>
+                        <a href="checkout.php?id=6" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-warning text-white">
+                                Intermediate                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="TypeScript ??? Strongly Typed JavaScript">
+                            TypeScript ??? Strongly Typed JavaScript                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Bring type safety to JavaScript. Master interfaces, generics, decorators, and integrate TypeScript w                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>6 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣699</span>
+                        <a href="checkout.php?id=7" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-warning text-white">
+                                Intermediate                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Go (Golang) ??? Modern Backend Development">
+                            Go (Golang) ??? Modern Backend Development                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Google&#039;s systems language built for performance and concurrency. Build high-speed APIs, microservice                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>8 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣699</span>
+                        <a href="checkout.php?id=8" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-danger text-white">
+                                Advanced                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Rust ??? Systems Programming for Safety &amp; Speed">
+                            Rust ??? Systems Programming for Safety &amp; Speed                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            The most loved language for systems programming. Learn ownership, borrowing, and build safe, blazing                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>10 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣899</span>
+                        <a href="checkout.php?id=9" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-warning text-white">
+                                Intermediate                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Kotlin ??? Modern Android &amp; Server-Side Development">
+                            Kotlin ??? Modern Android &amp; Server-Side Development                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Kotlin is the preferred language for Android. Learn Kotlin essentials, coroutines, and Ktor for back                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>8 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣699</span>
+                        <a href="checkout.php?id=10" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm hover-shadow-md transition">
+                    <div class="course-thumb" style="background:linear-gradient(135deg,#667eea0a,#764ba20a);">
+                        ≡ƒîÉ                    </div>
+                    
+                    <div class="card-body">
+                        <div class="mb-2">
+                            <span class="badge bg-warning text-white">
+                                Intermediate                            </span>
+                                                    </div>
+                        
+                        <h6 class="card-title fw-bold line-clamp-2" title="Swift ??? Apple Ecosystem Development">
+                            Swift ??? Apple Ecosystem Development                        </h6>
+                        
+                        <p class="card-text text-muted small line-clamp-2">
+                            Apple&#039;s modern programming language for iOS, macOS, and beyond. Learn Swift 6 and build real-world A                        </p>
+                        
+                        <div class="d-flex gap-2 flex-wrap mb-3">
+                            <small class="text-muted">
+                                <i class="bi bi-person me-1"></i>Instructor 1                            </small>
+                                                        <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>8 weeks
+                            </small>
+                                                    </div>
+                    </div>
+                    
+                    <div class="card-footer bg-white border-top d-flex justify-content-between align-items-center">
+                        <span class="fw-bold fs-5">Γé╣699</span>
+                        <a href="checkout.php?id=11" 
+                           class="btn btn-sm btn-primary-custom">
+                            Enroll                        </a>
+                    </div>
+                </div>
+            </div>
+                    </div>
+
+        <!-- PAGINATION -->
+                <nav aria-label="Page navigation" class="d-flex justify-content-center">
+            <ul class="pagination">
+                
+                <li class='page-item active'><a class='page-link' href='courses.php'>1</a></li><li class='page-item '><a class='page-link' href='courses.php?page=2'>2</a></li><li class='page-item '><a class='page-link' href='courses.php?page=3'>3</a></li><li class="page-item disabled"><span class="page-link">...</span></li><li class="page-item"><a class="page-link" href="courses.php?page=9">9</a></li>
+                                <li class="page-item">
+                    <a class="page-link" href="courses.php?page=2">Next</a>
+                </li>
+                            </ul>
+        </nav>
+            </div>
+
+</main>
+
+<footer class="bg-surface border-top py-5 mt-auto">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold mb-3">
+                    <span class="text-primary">Skill</span>Grow
+                </h5>
+                <p class="text-secondary small">Empowering learners globally with premium internship programs, industry-ready tasks, and recognized certifications.</p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="fw-bold mb-3">Explore</h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="http://localhost/intern/courses.php" class="text-secondary text-decoration-none small">All Courses</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Certifications</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Internships</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="fw-bold mb-3">Company</h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">About Us</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Contact</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Blog</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Careers</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h6 class="fw-bold mb-3">Stay Updated</h6>
+                <p class="text-secondary small">Get notified about new courses, offers, and internship openings.</p>
+                <form class="d-flex gap-2" onsubmit="return false;">
+                    <input type="email" class="form-control form-control-sm" placeholder="Enter your email" style="border-radius:10px;">
+                    <button class="btn btn-primary-custom btn-sm px-3 flex-shrink-0" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="border-top mt-4 pt-4 d-flex flex-wrap justify-content-between align-items-center text-secondary" style="font-size:0.8rem;">
+            <span>&copy; 2026 SkillGrow Academy. All rights reserved.</span>
+            <div class="d-flex gap-3 mt-2 mt-md-0">
+                <a href="#" class="text-secondary text-decoration-none">Privacy Policy</a>
+                <a href="#" class="text-secondary text-decoration-none">Terms of Service</a>
+                <a href="http://skillgrow.in" class="text-secondary text-decoration-none" target="_blank">skillgrow.in</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ΓöÇΓöÇ Page Progress Bar ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+(function() {
+    const bar = document.getElementById('page-progress');
+    if (!bar) return;
+    let w = 0;
+    bar.style.width = '30%';
+    const t = setInterval(() => {
+        w = Math.min(w + Math.random() * 15, 85);
+        bar.style.width = w + '%';
+    }, 200);
+    window.addEventListener('load', () => {
+        clearInterval(t);
+        bar.style.width = '100%';
+        setTimeout(() => { bar.style.opacity = '0'; }, 400);
+    });
+})();
+
+// ΓöÇΓöÇ Theme Toggle ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn  = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlEl    = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    htmlEl.setAttribute('data-theme', savedTheme);
+    applyThemeIcon(savedTheme);
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const cur = htmlEl.getAttribute('data-theme');
+            const next = cur === 'light' ? 'dark' : 'light';
+            htmlEl.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            applyThemeIcon(next);
+        });
+    }
+
+    function applyThemeIcon(theme) {
+        if (!themeIcon) return;
+        if (theme === 'dark') {
+            themeIcon.className = 'bi bi-sun-fill';
+            themeIcon.style.color = '#facc15';
+        } else {
+            themeIcon.className = 'bi bi-moon-fill';
+            themeIcon.style.color = '';
+        }
+    }
+});
+
+// ΓöÇΓöÇ Toast Notification System ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+function showToast(message, type = 'info', duration = 3500) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const icons = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill', info: 'bi-info-circle-fill' };
+    const toast = document.createElement('div');
+    toast.className = `sg-toast ${type}`;
+    toast.innerHTML = `
+        <div class="toast-icon"><i class="bi ${icons[type] || icons.info}"></i></div>
+        <span>${message}</span>
+        <button class="toast-close" onclick="this.closest('.sg-toast').remove()"><i class="bi bi-x"></i></button>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.add('out');
+        setTimeout(() => toast.remove(), 300);
+    }, duration);
+}
+
+// ΓöÇΓöÇ Mobile Sidebar Toggle ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+function toggleSidebar() {
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.getElementById('sidebarOverlay');
+    if (!sidebar) return;
+    sidebar.classList.toggle('show');
+    if (overlay) overlay.classList.toggle('show');
+}
+function closeSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    if (sidebar) sidebar.classList.remove('show');
+    if (overlay) overlay.classList.remove('show');
+}
+// Show mobile menu button on small screens
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobileMenuBtn');
+    if (btn) btn.style.removeProperty('display');
+});
+
+// ΓöÇΓöÇ Clear System Cache ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+function clearSystemCache(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-arrow-repeat spin me-2"></i>ClearingΓÇª';
+    btn.disabled = true;
+
+    fetch('http://localhost/intern/api/clear_cache.php')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Cache cleared successfully!', 'success');
+            } else {
+                showToast('Cache clear failed: ' + data.message, 'error');
+            }
+        })
+        .catch(() => showToast('An error occurred while clearing cache.', 'error'))
+        .finally(() => {
+            btn.innerHTML = orig;
+            btn.disabled = false;
+        });
+}
+
+// ΓöÇΓöÇ Flash existing PHP alert messages as toasts ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.alert[data-toast]').forEach(el => {
+        const type = el.dataset.toast || 'info';
+        showToast(el.innerText.trim(), type);
+        el.remove();
+    });
+});
+</script>
+
+</body>
+</html>

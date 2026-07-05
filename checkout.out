@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillGrow ΓÇö Learn in-demand skills, complete internships, and earn verifiable certificates.">
+    <title>SkillGrow | Learn Anything, Anytime</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="http://localhost/intern/assets/css/style.css">
+</head>
+<body>
+
+<!-- Page Progress Bar -->
+<div id="page-progress"></div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass sticky-top py-2">
+    <div class="container-fluid px-4">
+        <!-- Mobile sidebar toggle -->
+        <button class="mobile-menu-btn me-3 d-lg-none border-0" id="mobileMenuBtn" onclick="toggleSidebar()" style="display:none!important;" aria-label="Open menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <a class="navbar-brand d-flex align-items-center" href="http://localhost/intern/index.php">
+            <div class="rounded-3 d-flex align-items-center justify-content-center me-2 text-white shadow-sm"
+                 style="width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#4f46e5);">
+                <i class="bi bi-graph-up-arrow" style="font-size:1rem;"></i>
+            </div>
+            <span class="fw-bold text-dark" style="font-size:1.35rem;letter-spacing:-0.03em;">Skill<span class="text-primary">Grow</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-1">
+                <li class="nav-item">
+                    <a class="nav-link fw-medium" href="http://localhost/intern/courses.php"><i class="bi bi-compass me-1 d-none d-lg-inline"></i>Explore</a>
+                </li>
+                                    <li class="nav-item ms-2">
+                        <a class="nav-link fw-medium" href="http://localhost/intern/auth/login.php">Log in</a>
+                    </li>
+                    <li class="nav-item ms-1">
+                        <a class="btn btn-primary-custom btn-sm px-4" href="http://localhost/intern/auth/register.php">Sign up free</a>
+                    </li>
+                
+                <li class="nav-item ms-2">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark Mode">
+                        <i class="bi bi-moon-fill" id="themeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="min-vh-100">

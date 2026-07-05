@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SkillGrow ΓÇö Learn in-demand skills, complete internships, and earn verifiable certificates.">
+    <title>SkillGrow | Learn Anything, Anytime</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="http://localhost/intern/assets/css/style.css">
+</head>
+<body>
+
+<!-- Page Progress Bar -->
+<div id="page-progress"></div>
+
+<!-- Toast Container -->
+<div id="toast-container"></div>
+
+<!-- Mobile Sidebar Overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-glass sticky-top py-2">
+    <div class="container-fluid px-4">
+        <!-- Mobile sidebar toggle -->
+        <button class="mobile-menu-btn me-3 d-lg-none border-0" id="mobileMenuBtn" onclick="toggleSidebar()" style="display:none!important;" aria-label="Open menu">
+            <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <a class="navbar-brand d-flex align-items-center" href="http://localhost/intern/index.php">
+            <div class="rounded-3 d-flex align-items-center justify-content-center me-2 text-white shadow-sm"
+                 style="width:34px;height:34px;background:linear-gradient(135deg,#6366f1,#4f46e5);">
+                <i class="bi bi-graph-up-arrow" style="font-size:1rem;"></i>
+            </div>
+            <span class="fw-bold text-dark" style="font-size:1.35rem;letter-spacing:-0.03em;">Skill<span class="text-primary">Grow</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center gap-1">
+                <li class="nav-item">
+                    <a class="nav-link fw-medium" href="http://localhost/intern/courses.php"><i class="bi bi-compass me-1 d-none d-lg-inline"></i>Explore</a>
+                </li>
+                                    <li class="nav-item ms-2">
+                        <a class="nav-link fw-medium" href="http://localhost/intern/auth/login.php">Log in</a>
+                    </li>
+                    <li class="nav-item ms-1">
+                        <a class="btn btn-primary-custom btn-sm px-4" href="http://localhost/intern/auth/register.php">Sign up free</a>
+                    </li>
+                
+                <li class="nav-item ms-2">
+                    <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark Mode">
+                        <i class="bi bi-moon-fill" id="themeIcon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<main class="min-vh-100">
+
+<!-- Hero Section -->
+<section class="hero-wrapper">
+    <div class="container">
+        <div class="row align-items-center min-vh-75 py-5">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <span class="badge px-3 py-2 rounded-pill fw-semibold mb-3" style="background:rgba(99,102,241,0.1);color:#6366f1;border:1px solid rgba(99,102,241,0.2);">
+                    ≡ƒÜÇ The #1 Platform for Internship-Ready Skills
+                </span>
+                <h1 class="display-4 fw-bold mb-4" style="line-height: 1.2;">
+                    Master in-demand <span class="text-primary">skills</span> & get <span class="text-secondary">certified</span> today.
+                </h1>
+                <p class="lead text-secondary mb-5 pe-lg-5">
+                    Join thousands of learners worldwide. Access premium courses, expert instructors, and earn verifiable certificates to boost your career.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                                            <a href="http://localhost/intern/auth/register.php" class="btn btn-primary-custom btn-lg">
+                            Start Learning Free
+                        </a>
+                                        <a href="http://localhost/intern/courses.php" class="btn btn-outline-secondary btn-lg bg-surface text-primary border-0 shadow-sm" style="font-weight: 500;">
+                        Explore Courses <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+                
+                <div class="d-flex align-items-center mt-5 gap-4">
+                    <div class="d-flex -space-x-4">
+                        <img src="https://i.pravatar.cc/100?img=1" class="rounded-circle border border-2 border-white" width="40" height="40" alt="User">
+                        <img src="https://i.pravatar.cc/100?img=2" class="rounded-circle border border-2 border-white" width="40" height="40" style="margin-left: -15px;" alt="User">
+                        <img src="https://i.pravatar.cc/100?img=3" class="rounded-circle border border-2 border-white" width="40" height="40" style="margin-left: -15px;" alt="User">
+                        <div class="rounded-circle border border-2 border-white bg-light text-dark d-flex align-items-center justify-content-center fw-bold" style="width: 40px; height: 40px; margin-left: -15px; font-size: 0.8rem;">
+                            10k+
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-warning mb-1">
+                            <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        </div>
+                        <span class="text-secondary small fw-medium">Trusted by 10,000+ students</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 position-relative">
+                <!-- Abstract UI mockup elements for premium styling -->
+                <div class="card card-glass border-0 shadow-lg p-3 position-relative z-1 overflow-hidden" style="border-radius: 2rem;">
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" 
+                         alt="Premium Learning" class="img-fluid rounded-4 w-100 shadow-sm" style="height: 440px; object-fit: cover; filter: brightness(0.95);">
+                    <div class="position-absolute top-0 start-0 w-100 h-100 bg-gradient-to-t from-black opacity-25"></div>
+                </div>
+                <!-- Floating Elements -->
+                <div class="card card-glass position-absolute top-0 start-0 translate-middle py-3 px-4 z-2" style="transform: translate(-20%, -20%) !important; animation: float 6s ease-in-out infinite;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-success bg-opacity-10 text-success rounded-circle p-2">
+                            <i class="bi bi-check-circle-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Verified Info</h6>
+                            <small class="text-secondary">Official Scopes</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card card-glass position-absolute bottom-0 end-0 translate-middle py-3 px-4 z-2" style="transform: translate(20%, 20%) !important; animation: float 5s ease-in-out infinite 1s;">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="bg-primary bg-opacity-10 text-primary rounded-circle p-2">
+                            <i class="bi bi-play-circle-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">100+ Courses</h6>
+                            <small class="text-secondary">HD Quality</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-5 bg-surface">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Everything you need to succeed</h2>
+            <p class="text-secondary">A unified platform for skills, certifications & career growth.</p>
+        </div>
+        <div class="row g-4">
+            <!-- Feature 1 -->
+            <div class="col-md-4">
+                <div class="card card-glass h-100 border-0 p-4 text-center">
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-book fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold">Premium Courses</h5>
+                    <p class="text-secondary mt-2">Learn from industry experts with high-quality, practical video lessons.</p>
+                </div>
+            </div>
+            <!-- Feature 2 -->
+            <div class="col-md-4">
+                <div class="card card-glass h-100 border-0 p-4 text-center">
+                    <div class="bg-secondary bg-opacity-10 text-secondary rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-patch-check fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold">Verifiable Certificates</h5>
+                    <p class="text-secondary mt-2">Earn recognized certificates automatically upon course completion.</p>
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="col-md-4">
+                <div class="card card-glass h-100 border-0 p-4 text-center">
+                    <div class="bg-success bg-opacity-10 text-success rounded-circle mx-auto mb-4 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-briefcase fs-1"></i>
+                    </div>
+                    <h5 class="fw-bold">Internship Ready</h5>
+                    <p class="text-secondary mt-2">Build real-world projects that enhance your resume and portfolio.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Process Section (Creative) -->
+<section class="py-5 overflow-hidden">
+    <div class="container py-5">
+        <div class="text-center mb-5">
+            <span class="text-primary fw-bold text-uppercase ls-1 small">The Journey</span>
+            <h2 class="fw-bold fs-1 mt-2">How SkillGrow Internship Works</h2>
+            <p class="text-secondary mx-auto" style="max-width: 600px;">Your path to professional certification in 4 simple steps.</p>
+        </div>
+        
+        <div class="row g-4 position-relative">
+            <!-- Connecting Line (Desktop) -->
+            <div class="position-absolute top-50 start-0 w-100 d-none d-lg-block z-0" style="height: 2px; background: repeating-linear-gradient(to right, transparent, transparent 10px, var(--primary-color) 10px, var(--primary-color) 20px); opacity: 0.1; transform: translateY(-50%);"></div>
+
+            <div class="col-lg-3 col-md-6 z-1 position-relative">
+                <div class="card card-glass border-0 h-100 p-4 text-center">
+                    <div class="step-badge bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle shadow-lg fw-bold" style="width: 50px; height: 50px; line-height: 50px;">01</div>
+                    <div class="bg-primary bg-opacity-10 text-primary rounded-4 mx-auto mb-4 mt-2 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <i class="bi bi-search fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Browse & Search</h5>
+                    <p class="small text-secondary mt-2">Browse and search for available internships that match your career goals and interests.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 z-1 position-relative">
+                <div class="card card-glass border-0 h-100 p-4 text-center">
+                    <div class="step-badge bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle shadow-lg fw-bold" style="width: 50px; height: 50px; line-height: 50px;">02</div>
+                    <div class="bg-info bg-opacity-10 text-info rounded-4 mx-auto mb-4 mt-2 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <i class="bi bi-send-fill fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Apply Now</h5>
+                    <p class="small text-secondary mt-2">Apply for your selected internship and get started on your professional journey immediately.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 z-1 position-relative">
+                <div class="card card-glass border-0 h-100 p-4 text-center">
+                    <div class="step-badge bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle shadow-lg fw-bold" style="width: 50px; height: 50px; line-height: 50px;">03</div>
+                    <div class="bg-warning bg-opacity-10 text-warning rounded-4 mx-auto mb-4 mt-2 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <i class="bi bi-cloud-arrow-up-fill fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Submit Tasks</h5>
+                    <p class="small text-secondary mt-2">Submit the assigned tasks and complete all requirements to demonstrate your skills.</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 z-1 position-relative">
+                <div class="card card-glass border-0 h-100 p-4 text-center border-bottom border-primary border-4">
+                    <div class="step-badge bg-primary text-white rounded-circle position-absolute top-0 start-50 translate-middle shadow-lg fw-bold" style="width: 50px; height: 50px; line-height: 50px;">04</div>
+                    <div class="bg-success bg-opacity-10 text-success rounded-4 mx-auto mb-4 mt-2 d-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <i class="bi bi-patch-check-fill fs-2"></i>
+                    </div>
+                    <h5 class="fw-bold">Get Certified</h5>
+                    <p class="small text-secondary mt-2">Receive your completion certificate after approval to showcase your achievement to the world.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Showcase Section (Featured Courses) -->
+<section class="py-5">
+    <div class="container py-5">
+        <div class="d-flex justify-content-between align-items-end mb-5">
+            <div>
+                <span class="text-primary fw-bold text-uppercase ls-1 small">Top Picked Content</span>
+                <h2 class="fw-bold fs-1 mt-2 mb-0">Featured Courses</h2>
+            </div>
+            <a href="courses.php" class="btn btn-link text-decoration-none fw-bold text-primary p-0">
+                View All Courses <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+
+        
+        <div class="row g-4">
+                        <div class="col-lg-3 col-md-6">
+                <div class="card card-glass border-0 shadow-sm rounded-4 h-100 overflow-hidden course-showcase-card">
+                    <div class="position-relative">
+                                                    <div class="bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="height:180px; font-size:3.5rem;">
+                                ≡ƒîÉ                            </div>
+                                                                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-warning text-dark rounded-pill"><i class="bi bi-star-fill me-1"></i>Featured</span>
+                        </div>
+                                            </div>
+                    <div class="card-body p-4">
+                        <div class="mb-2">
+                            <span class="text-primary x-small fw-bold text-uppercase">Software Development, Data Analytics, and Tech Support</span>
+                        </div>
+                        <h6 class="fw-bold mb-3 text-truncate-2" style="height: 2.8rem;">Java Programming ??? Zero to Hero</h6>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="text-warning small me-2">
+                                <i class="bi bi-star-fill"></i>
+                                <span class="text-dark fw-bold">4.5</span>
+                            </div>
+                            <span class="text-muted x-small">(0 reviews)</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div class="fw-bold fs-5 text-dark">
+                                &#8377;599                            </div>
+                            <a href="course.php?id=3" class="btn btn-dark btn-sm rounded-pill px-3">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-lg-3 col-md-6">
+                <div class="card card-glass border-0 shadow-sm rounded-4 h-100 overflow-hidden course-showcase-card">
+                    <div class="position-relative">
+                                                    <div class="bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="height:180px; font-size:3.5rem;">
+                                ≡ƒîÉ                            </div>
+                                                                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-warning text-dark rounded-pill"><i class="bi bi-star-fill me-1"></i>Featured</span>
+                        </div>
+                                            </div>
+                    <div class="card-body p-4">
+                        <div class="mb-2">
+                            <span class="text-primary x-small fw-bold text-uppercase">Software Development, Data Analytics, and Tech Support</span>
+                        </div>
+                        <h6 class="fw-bold mb-3 text-truncate-2" style="height: 2.8rem;">Advanced Java ??? Spring Boot &amp; Microservices</h6>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="text-warning small me-2">
+                                <i class="bi bi-star-fill"></i>
+                                <span class="text-dark fw-bold">4.5</span>
+                            </div>
+                            <span class="text-muted x-small">(0 reviews)</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div class="fw-bold fs-5 text-dark">
+                                &#8377;999                            </div>
+                            <a href="course.php?id=4" class="btn btn-dark btn-sm rounded-pill px-3">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-lg-3 col-md-6">
+                <div class="card card-glass border-0 shadow-sm rounded-4 h-100 overflow-hidden course-showcase-card">
+                    <div class="position-relative">
+                                                    <div class="bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="height:180px; font-size:3.5rem;">
+                                ≡ƒîÉ                            </div>
+                                                                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-warning text-dark rounded-pill"><i class="bi bi-star-fill me-1"></i>Featured</span>
+                        </div>
+                                            </div>
+                    <div class="card-body p-4">
+                        <div class="mb-2">
+                            <span class="text-primary x-small fw-bold text-uppercase">Software Development, Data Analytics, and Tech Support</span>
+                        </div>
+                        <h6 class="fw-bold mb-3 text-truncate-2" style="height: 2.8rem;">Python Programming ??? Beginner to Expert</h6>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="text-warning small me-2">
+                                <i class="bi bi-star-fill"></i>
+                                <span class="text-dark fw-bold">4.5</span>
+                            </div>
+                            <span class="text-muted x-small">(0 reviews)</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div class="fw-bold fs-5 text-dark">
+                                &#8377;599                            </div>
+                            <a href="course.php?id=5" class="btn btn-dark btn-sm rounded-pill px-3">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                        <div class="col-lg-3 col-md-6">
+                <div class="card card-glass border-0 shadow-sm rounded-4 h-100 overflow-hidden course-showcase-card">
+                    <div class="position-relative">
+                                                    <div class="bg-primary bg-opacity-10 d-flex align-items-center justify-content-center" style="height:180px; font-size:3.5rem;">
+                                ≡ƒîÉ                            </div>
+                                                                        <div class="position-absolute top-0 start-0 m-3">
+                            <span class="badge bg-warning text-dark rounded-pill"><i class="bi bi-star-fill me-1"></i>Featured</span>
+                        </div>
+                                            </div>
+                    <div class="card-body p-4">
+                        <div class="mb-2">
+                            <span class="text-primary x-small fw-bold text-uppercase">Software Development, Data Analytics, and Tech Support</span>
+                        </div>
+                        <h6 class="fw-bold mb-3 text-truncate-2" style="height: 2.8rem;">JavaScript ??? Complete Modern Guide (ES2025)</h6>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="text-warning small me-2">
+                                <i class="bi bi-star-fill"></i>
+                                <span class="text-dark fw-bold">4.5</span>
+                            </div>
+                            <span class="text-muted x-small">(0 reviews)</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <div class="fw-bold fs-5 text-dark">
+                                &#8377;599                            </div>
+                            <a href="course.php?id=6" class="btn btn-dark btn-sm rounded-pill px-3">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    </div>
+    </div>
+</section>
+
+<!-- Trusted Brands / Partners Section -->
+<section class="py-4 border-top border-bottom bg-light">
+    <div class="container">
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-between align-items-center gap-5 opacity-50">
+            <h5 class="fw-bold mb-0 text-dark">Our Graduates Work At:</h5>
+            <div class="fs-4 fw-bold">Google</div>
+            <div class="fs-4 fw-bold">Microsoft</div>
+            <div class="fs-4 fw-bold">Amazon</div>
+            <div class="fs-4 fw-bold">Netflix</div>
+            <div class="fs-4 fw-bold">Meta</div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="py-5 bg-primary text-white text-center">
+    <div class="container py-5">
+        <h2 class="fw-bold mb-4">Ready to accelerate your career?</h2>
+        <p class="lead opacity-75 mb-4 max-w-2xl mx-auto">Join our community today and get access to top-notch courses, certifications, and career opportunities.</p>
+                    <a href="http://localhost/intern/auth/register.php" class="btn btn-light btn-lg px-5 shadow-sm text-primary fw-bold">
+                Join Now
+            </a>
+            </div>
+</section>
+
+<style>
+@keyframes float {
+    0% { transform: translate(0px, 0px); }
+    50% { transform: translate(0px, -15px); }
+    100% { transform: translate(0px, 0px); }
+}
+</style>
+
+</main>
+
+<footer class="bg-surface border-top py-5 mt-auto">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <h5 class="fw-bold mb-3">
+                    <span class="text-primary">Skill</span>Grow
+                </h5>
+                <p class="text-secondary small">Empowering learners globally with premium internship programs, industry-ready tasks, and recognized certifications.</p>
+                <div class="d-flex gap-3 mt-3">
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-youtube"></i></a>
+                    <a href="#" class="text-muted fs-5 hover-primary"><i class="bi bi-twitter-x"></i></a>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="fw-bold mb-3">Explore</h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="http://localhost/intern/courses.php" class="text-secondary text-decoration-none small">All Courses</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Certifications</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Internships</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Pricing</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="fw-bold mb-3">Company</h6>
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">About Us</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Contact</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Blog</a></li>
+                    <li class="mb-2"><a href="#" class="text-secondary text-decoration-none small">Careers</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <h6 class="fw-bold mb-3">Stay Updated</h6>
+                <p class="text-secondary small">Get notified about new courses, offers, and internship openings.</p>
+                <form class="d-flex gap-2" onsubmit="return false;">
+                    <input type="email" class="form-control form-control-sm" placeholder="Enter your email" style="border-radius:10px;">
+                    <button class="btn btn-primary-custom btn-sm px-3 flex-shrink-0" type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="border-top mt-4 pt-4 d-flex flex-wrap justify-content-between align-items-center text-secondary" style="font-size:0.8rem;">
+            <span>&copy; 2026 SkillGrow Academy. All rights reserved.</span>
+            <div class="d-flex gap-3 mt-2 mt-md-0">
+                <a href="#" class="text-secondary text-decoration-none">Privacy Policy</a>
+                <a href="#" class="text-secondary text-decoration-none">Terms of Service</a>
+                <a href="http://skillgrow.in" class="text-secondary text-decoration-none" target="_blank">skillgrow.in</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// ΓöÇΓöÇ Page Progress Bar ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+(function() {
+    const bar = document.getElementById('page-progress');
+    if (!bar) return;
+    let w = 0;
+    bar.style.width = '30%';
+    const t = setInterval(() => {
+        w = Math.min(w + Math.random() * 15, 85);
+        bar.style.width = w + '%';
+    }, 200);
+    window.addEventListener('load', () => {
+        clearInterval(t);
+        bar.style.width = '100%';
+        setTimeout(() => { bar.style.opacity = '0'; }, 400);
+    });
+})();
+
+// ΓöÇΓöÇ Theme Toggle ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+document.addEventListener('DOMContentLoaded', () => {
+    const themeBtn  = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const htmlEl    = document.documentElement;
+
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    htmlEl.setAttribute('data-theme', savedTheme);
+    applyThemeIcon(savedTheme);
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+            const cur = htmlEl.getAttribute('data-theme');
+            const next = cur === 'light' ? 'dark' : 'light';
+            htmlEl.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            applyThemeIcon(next);
+        });
+    }
+
+    function applyThemeIcon(theme) {
+        if (!themeIcon) return;
+        if (theme === 'dark') {
+            themeIcon.className = 'bi bi-sun-fill';
+            themeIcon.style.color = '#facc15';
+        } else {
+            themeIcon.className = 'bi bi-moon-fill';
+            themeIcon.style.color = '';
+        }
+    }
+});
+
+// ΓöÇΓöÇ Toast Notification System ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+function showToast(message, type = 'info', duration = 3500) {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const icons = { success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill', info: 'bi-info-circle-fill' };
+    const toast = document.createElement('div');
+    toast.className = `sg-toast ${type}`;
+    toast.innerHTML = `
+        <div class="toast-icon"><i class="bi ${icons[type] || icons.info}"></i></div>
+        <span>${message}</span>
+        <button class="toast-close" onclick="this.closest('.sg-toast').remove()"><i class="bi bi-x"></i></button>
+    `;
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.add('out');
+        setTimeout(() => toast.remove(), 300);
+    }, duration);
+}
+
+// ΓöÇΓöÇ Mobile Sidebar Toggle ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+function toggleSidebar() {
+    const sidebar  = document.querySelector('.sidebar');
+    const overlay  = document.getElementById('sidebarOverlay');
+    if (!sidebar) return;
+    sidebar.classList.toggle('show');
+    if (overlay) overlay.classList.toggle('show');
+}
+function closeSidebar() {
+    const sidebar = document.querySelector('.sidebar');
+    const overlay = document.getElementById('sidebarOverlay');
+    if (sidebar) sidebar.classList.remove('show');
+    if (overlay) overlay.classList.remove('show');
+}
+// Show mobile menu button on small screens
+document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.getElementById('mobileMenuBtn');
+    if (btn) btn.style.removeProperty('display');
+});
+
+// ΓöÇΓöÇ Clear System Cache ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+function clearSystemCache(btn) {
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-arrow-repeat spin me-2"></i>ClearingΓÇª';
+    btn.disabled = true;
+
+    fetch('http://localhost/intern/api/clear_cache.php')
+        .then(r => r.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Cache cleared successfully!', 'success');
+            } else {
+                showToast('Cache clear failed: ' + data.message, 'error');
+            }
+        })
+        .catch(() => showToast('An error occurred while clearing cache.', 'error'))
+        .finally(() => {
+            btn.innerHTML = orig;
+            btn.disabled = false;
+        });
+}
+
+// ΓöÇΓöÇ Flash existing PHP alert messages as toasts ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.alert[data-toast]').forEach(el => {
+        const type = el.dataset.toast || 'info';
+        showToast(el.innerText.trim(), type);
+        el.remove();
+    });
+});
+</script>
+
+</body>
+</html>

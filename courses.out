@@ -1,0 +1,3 @@
+
+Fatal error: Cannot redeclare diffBadge() (previously declared in C:\MAMP\htdocs\intern\courses.php:77) in C:\MAMP\htdocs\intern\courses-improved.php on line 110
+PHP Fatal error:  Cannot redeclare diffBadge() (previously declared in C:\MAMP\htdocs\intern\courses.php:77) in C:\MAMP\htdocs\intern\courses-improved.php on line 110
